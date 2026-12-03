@@ -1,4 +1,4 @@
-var CACHE_NAME = 'sg-learning-hub-v69';
+var CACHE_NAME = 'sg-learning-hub-v70';
 var URLS_TO_CACHE = [
   './',
   './index.html',

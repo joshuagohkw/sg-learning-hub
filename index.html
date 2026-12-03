@@ -1665,9 +1665,10 @@ var PROVIDER_DEFAULTS = {
    APP_UPDATED and APP_WHATS_NEW.
    ============================================================ */
 var APP_VERSION = '2.0';
-var APP_BUILD = 69;
-var APP_UPDATED = '24 October 2026';
+var APP_BUILD = 70;
+var APP_UPDATED = '1 December 2026';
 var APP_WHATS_NEW = [
+  'Refreshed the Singapore news questions for December 2026 (Youth Olympics, new MRT stations, PSLE).',
   'Clearer shape diagrams (every measurement now sits outside its own edge) and properly centred pictures.',
   'Pick a subject after choosing a level: Maths, Science, English, Chinese or Fun.',
   'Every question now fits the level you choose (a P1 quiz has no P4 questions).',
@@ -4158,7 +4159,7 @@ var SG_NEWS_MATH_TEMPLATES = [
       explanation: '19 to 30 September is 12 days (30 - 19 + 1 = 12).\nThen 1 to 4 October is 4 more days.\n12 + 4 = 16 days.' }); } },
   { min: 4, make: function() {
     return Object.assign(sgIntOptions(14, 3), { tag: 'In the news: Youth Olympics 2026',
-      text: 'The 2026 Summer Youth Olympic Games in Dakar run from 31 October to 13 November. For how many days do the Games run, counting both the first day and the last day?',
+      text: 'The 2026 Summer Youth Olympic Games in Dakar ran from 31 October to 13 November. For how many days did the Games run, counting both the first day and the last day?',
       explanation: '31 October is 1 day.\n1 to 13 November is 13 days.\n1 + 13 = 14 days.' }); } },
   { min: 4, make: function() {
     return Object.assign(sgDecimalOptions(0.15), { tag: SG_TAG_REAL,
@@ -4178,12 +4179,22 @@ var SG_NEWS_MATH_TEMPLATES = [
       explanation: 'Add 70 years to 1965: 1965 + 70 = 2035.' }); } },
   { min: 3, make: function() {
     return Object.assign(sgIntOptions(16, 4), { tag: 'In the news: Youth Olympics 2026',
-      text: 'Singapore hosted the first Summer Youth Olympic Games in 2010. The 2026 Games are in Dakar. How many years after Singapore\'s Games is that?',
+      text: 'Singapore hosted the first Summer Youth Olympic Games in 2010. The 2026 Games were held in Dakar. How many years after Singapore\'s Games was that?',
       explanation: 'Subtract the years: 2026 - 2010 = 16 years.' }); } },
   { min: 3, make: function() {
     return Object.assign(sgIntOptions(3, 2), { tag: 'In the news: PSLE 2026',
       text: 'The 2026 PSLE marking exercise ran from 12 October to 14 October. For how many days did it run, counting both the first day and the last day?',
       explanation: 'The days are 12, 13 and 14 October, so there are 3 days.' }); } },
+
+  { min: 4, make: function() {
+    var opts = shuffle(['41,000', '40,000', '40,900', '40,910']);
+    return { tag: 'In the news: PSLE 2026', options: opts, answer: opts.indexOf('41,000'),
+      text: 'In 2026, 40,906 Primary 6 pupils sat for the PSLE. What is this number rounded to the nearest thousand?',
+      explanation: 'Look at the hundreds digit in 40,906. It is 9, so round the thousands up: 41,000.' }; } },
+  { min: 2, make: function() {
+    return Object.assign(sgIntOptions(8, 3), { tag: 'In the news: New MRT stations 2026',
+      text: 'After the new stations open on 26 December 2026, the Downtown Line will have 37 stations and the Thomson-East Coast Line will have 29 stations. How many more stations will the Downtown Line have?',
+      explanation: 'Subtract to compare: 37 - 29 = 8 more stations.' }); } },
 
   /* ---- "Imagine ..." problems (invented numbers) ---- */
   { min: 1, make: function(level) {
@@ -5583,7 +5594,8 @@ var GK_WORLD_FACTS = [
 ];
 
 /* ---------- SINGAPORE CURRENT-AFFAIRS BANK ----------
-   Child-appropriate Singapore news, VERIFIED as of OCTOBER 2026 (refreshed from official
+   Child-appropriate Singapore news, VERIFIED as of DECEMBER 2026 (latest update: lta.gov.sg, seab.gov.sg, gardensbythebay.com.sg,
+   teamsingapore.sg, activesgcircle.gov.sg, littlebigreddot.com); earlier items verified OCTOBER 2026 (refreshed from official
    sources: gov.sg, pmo.gov.sg, mti.gov.sg, seab.gov.sg, teamsingapore.sg, olympics.com;
    the earlier July 2026 entries were cross-checked across news outlets). Time-bound facts are anchored to "in 2026"
    so each statement stays TRUE even after the year passes (it just stops being "latest").
@@ -5601,23 +5613,26 @@ var SG_NEWS_FACTS = [
   ['Singapore sports star Max Maeder is a world champion in which sport?','Kite foiling (sailing)','Swimming','Badminton','Table tennis','Max Maeder races on water using a kite and a special board. He won an Olympic bronze medal in 2024.'],
   ['Singapore Paralympic champion Yip Pin Xiu has won many gold medals in which sport?','Swimming','Running','Cycling','Shooting','Yip Pin Xiu is a Paralympic swimmer who has won several gold medals for Singapore.'],
   ['In 2026, which Singapore MRT line was completed to form a full loop, like a circle?','Circle Line','Downtown Line','North-East Line','East-West Line','In July 2026, three new stations completed the Circle Line, making it Singapore\'s first MRT line shaped like a full loop.'],
-  ['In 2025, Sentosa\'s sea-life attraction reopened three times bigger with a new name. What is it now called?','Singapore Oceanarium','Underwater World','Marina Aquarium','Jurong Fish World','The former S.E.A. Aquarium reopened in July 2025 as the Singapore Oceanarium, three times larger than before.'],
-  ['In 2025, which endangered baby sea animals hatched at the Singapore Oceanarium?','Hawksbill turtles','Dolphins','Penguins','Seahorses','Eight endangered hawksbill turtle hatchlings were welcomed at the Singapore Oceanarium in 2025, as part of a conservation programme with NParks.'],
   ['Which large black-and-white bear can you visit at River Wonders in Singapore?','Giant panda','Polar bear','Sun bear','Grizzly bear','River Wonders at Mandai is home to giant pandas, which come from China and love eating bamboo.'],
-  ['In 2025, Mandai Wildlife Reserve opened a new nature park. What is it called?','Rainforest Wild','Desert World','Snow City','Farm Land','Rainforest Wild ASIA opened to the public in March 2025 and lets visitors explore rainforest habitats and see animals up close.'],
   ['In 2026, Skypark Sentosa opened Southeast Asia\'s tallest dry slides. About how tall are they?','44 metres','4 metres','14 metres','100 metres','The new slides at Skypark Sentosa stand about 44 metres tall — the tallest dry slides in Southeast Asia.'],
   ['In 2026, football fans in Singapore gathered to watch which big worldwide tournament?','The FIFA World Cup','The Olympics','Wimbledon','The Tour de France','The FIFA World Cup 2026 was held in North America, and fans in Singapore watched the matches together.'],
   ['In 2026, Singapore hosted Asia\'s first real-life experience based on which popular video game?','Minecraft','Roblox','Super Mario','Pokemon','Asia\'s first Minecraft Experience opened at Mandai in 2026, turning the venue into a life-sized game world.'],
-  ['What is the name of Singapore\'s MRT line that runs along the east coast and through the city, which added new stations in 2026?','Thomson-East Coast Line','Bukit Panjang Line','Sentosa Express','Changi Airport Line','The Thomson-East Coast Line added new stations such as Bedok South and Sungei Bedok in 2026.'],
+  ['Bedok South is a new MRT station planned to open on 26 December 2026. On which line is it?','Thomson-East Coast Line','North-East Line','Circle Line','North-South Line','The Land Transport Authority planned to open Bedok South on the Thomson-East Coast Line on 26 December 2026.'],
   ['In 2026, the National Day Parade returned to a famous stadium after about ten years. Where was it held?','National Stadium','The Padang','Gardens by the Bay','Marina Bay Floating Platform','National Day Parade 2026 was held at the National Stadium for the first time in about a decade.'],
   ['Which special light display made its first-ever indoor appearance at the National Day Parade 2026?','A drone light show','A laser maze','A lantern parade','A fireworks wall','NDP 2026 featured its first-ever indoor drone light show, said to be twice as big as past displays.'],
   ['In 2026, the Asian Games were held in Aichi and Nagoya. Which country hosted them?','Japan','South Korea','China','Thailand','The 2026 Asian Games took place in Aichi-Nagoya, Japan, from 19 September to 4 October 2026.'],
   ['How many gold medals did Team Singapore win at the 2026 Asian Games?','2','5','8','12','Team Singapore finished the 2026 Asian Games with 2 gold, 9 silver and 7 bronze medals.'],
   ['Which Singapore sprinter won the women\'s 200 metres gold at the 2026 Asian Games?','Shanti Pereira','Yip Pin Xiu','Joseph Schooling','Loh Kean Yew','Shanti Pereira won the 200 metres in 22.78 seconds. She also won this race at the 2023 Asian Games, so she defended her title.'],
-  ['Which city hosts the 2026 Summer Youth Olympic Games, which start on 31 October?','Dakar','Nairobi','Cairo','Lagos','Dakar, in Senegal, hosts the Games from 31 October to 13 November 2026. It is the first Olympic event ever held in Africa.'],
+  ['Which city hosted the 2026 Summer Youth Olympic Games?','Dakar','Nairobi','Cairo','Lagos','Dakar, in Senegal, hosted the Games from 31 October to 13 November 2026. It was the first Olympic event ever held in Africa.'],
   ['Singapore hosted the very first Summer Youth Olympic Games. In which year?','2010','2000','2014','2018','Singapore hosted the first Summer Youth Olympic Games in 2010. The 2026 Games in Dakar are the fourth edition.'],
   ['From 1 October 2026, the Ministry of Trade and Industry has a new name. What is it now called?','Ministry of Energy, Trade and Industry','Ministry of Economy and Technology','Ministry of Trade and Commerce','Ministry of Industry and Innovation','The ministry was renamed to show its growing focus on energy, which is important for Singapore\'s future.'],
-  ['When are the 2026 PSLE results planned to be released?','Late November 2026','Late July 2026','Mid-January 2027','Early March 2027','The Singapore Examinations and Assessment Board (SEAB) plans to release the 2026 PSLE results on 24 to 25 November 2026. The final dates are announced through the media.']
+  ['On what date were the 2026 PSLE results released?','24 November 2026','24 October 2026','9 August 2026','1 December 2026','The Singapore Examinations and Assessment Board (SEAB) released the 2026 PSLE results on 24 November 2026.'],
+  ['At the 2026 Youth Olympic Games, who won a gold medal for Singapore in wushu?','Ng Zhe Nin','Loy Ming Ying','Ashton Auw','Shanti Pereira','Ng Zhe Nin won gold in wushu at the Youth Olympic Games in Dakar.'],
+  ['In which sport did Singapore\'s Loy Ming Ying win a silver medal at the 2026 Youth Olympic Games?','Table tennis','Badminton','Swimming','Archery','Loy Ming Ying won the silver medal in table tennis in Dakar.'],
+  ['In 2026, Ashton Auw won Singapore\'s first-ever Youth Olympic medal in which sport?','Fencing','Sailing','Badminton','Gymnastics','Ashton Auw won a bronze medal in fencing (men\'s sabre) on the last day of the Games in Dakar.'],
+  ['How many medals did Singapore win at the 2026 Youth Olympic Games in Dakar?','3','1','6','10','Singapore won 3 medals: 1 gold, 1 silver and 1 bronze.'],
+  ['Which new MRT station, planned to open on 26 December 2026, links the Thomson-East Coast Line and the Downtown Line?','Sungei Bedok','Bedok South','Xilin','Expo','Sungei Bedok was planned as an interchange station, where passengers can change between the two lines.'],
+  ['Which Singapore attraction holds Christmas Wonderland from 27 November 2026 to 3 January 2027?','Gardens by the Bay','Singapore Botanic Gardens','Jurong Lake Gardens','Fort Canning Park','Christmas Wonderland is held at Gardens by the Bay for the year-end holidays.']
 ];
 
 /* ---------- BRAIN TEASER DATA BANKS ---------- */
@@ -6584,10 +6599,16 @@ var SG_NEWS_PASSAGES = [
       ['In the passage, what does "defended her title" mean?', 'She won again and stayed the champion.', 'She argued with the judges about her prize.', 'She protected her medal from being stolen.', 'She chose not to race this time.', 'Because she had won the race before and won it again, she stayed the champion. That is what "defended her title" means.', 'Reading: Vocabulary in Context']
     ] },
   { tag: 'In the news: Youth Olympics 2026',
-    p: 'The 2026 Summer Youth Olympic Games begin on 31 October in Dakar, Senegal. It is the first time that an Olympic event is held in Africa. Singapore hosted the very first Summer Youth Olympic Games in 2010.',
+    p: 'The 2026 Summer Youth Olympic Games were held in Dakar, Senegal, from 31 October to 13 November. It was the first time that an Olympic event was held in Africa. Singapore sent 14 athletes and won three medals: one gold, one silver and one bronze.',
     qs: [
-      ['Why is the Dakar 2026 Games special?', 'It is the first Olympic event held in Africa.', 'It is the first Games Singapore has joined.', 'It is held in the same city as in 2010.', 'It is the very first Games ever held.', 'The passage says it is the first time an Olympic event is held in Africa.', 'Reading: Literal Recall'],
-      ['Which city hosted the first Summer Youth Olympic Games?', 'Singapore', 'Dakar', 'Beijing', 'London', 'The passage says Singapore hosted the very first Summer Youth Olympic Games in 2010.', 'Reading: Literal Recall']
+      ['Why were the Dakar 2026 Games special?', 'It was the first Olympic event held in Africa.', 'It was the first Games Singapore had joined.', 'It was held in Singapore.', 'It was the very first Games ever held.', 'The passage says it was the first time an Olympic event was held in Africa.', 'Reading: Literal Recall'],
+      ['Which sentence is true according to the passage?', 'Singapore won one medal of each colour.', 'Singapore won three gold medals.', 'Singapore did not win any medals.', 'The Games lasted for three months.', 'One gold, one silver and one bronze means one medal of each colour.', 'Reading: Inference']
+    ] },
+  { tag: 'In the news: New MRT stations 2026',
+    p: 'Three new MRT stations are planned to open on 26 December 2026: Bedok South, Sungei Bedok and Xilin. Sungei Bedok is an interchange station, where passengers can change between the Thomson-East Coast Line and the Downtown Line.',
+    qs: [
+      ['At which new station can passengers change between the two lines?', 'Sungei Bedok', 'Bedok South', 'Xilin', 'None of the three stations', 'The passage says Sungei Bedok is an interchange station.', 'Reading: Literal Recall'],
+      ['What is an "interchange station" in the passage?', 'A station where passengers can change from one line to another', 'A station where trains are repaired', 'A station where money is exchanged', 'A station that opens only at night', 'The words after "interchange station" explain it: passengers can change between the two lines there.', 'Reading: Vocabulary in Context']
     ] },
   { tag: 'In the news: National Day 2026',
     p: 'National Day Parade 2026 was held at the National Stadium, the first time there in about ten years. The show had Singapore\'s first-ever indoor drone light show, about twice as big as past displays. More than 2,000 performers from schools and community groups took part.',
@@ -8823,6 +8844,15 @@ var ENTRY_LEVELS = {
     "What planet is known as the Red Planet?|Mars": [2,4]
   },
   SG_NEWS_FACTS: {
+    "Bedok South is a new MRT station planned to open on 26 December 2026. On which line is it?|Thomson-East Coast Line": [3,5],
+    "Which city hosted the 2026 Summer Youth Olympic Games?|Dakar": [5,6],
+    "On what date were the 2026 PSLE results released?|24 November 2026": [5,6],
+    "At the 2026 Youth Olympic Games, who won a gold medal for Singapore in wushu?|Ng Zhe Nin": [4,6],
+    "In which sport did Singapore's Loy Ming Ying win a silver medal at the 2026 Youth Olympic Games?|Table tennis": [3,5],
+    "In 2026, Ashton Auw won Singapore's first-ever Youth Olympic medal in which sport?|Fencing": [3,5],
+    "How many medals did Singapore win at the 2026 Youth Olympic Games in Dakar?|3": [2,4],
+    "Which new MRT station, planned to open on 26 December 2026, links the Thomson-East Coast Line and the Downtown Line?|Sungei Bedok": [4,6],
+    "Which Singapore attraction holds Christmas Wonderland from 27 November 2026 to 3 January 2027?|Gardens by the Bay": [1,3],
     "On what date does Singapore celebrate its National Day every year?|9 August": [1,3],
     "How old did Singapore turn on National Day in 2026?|61 years old": [3,4],
     "What was the theme of Singapore's National Day in 2026?|Majulah Singapura, Go Beyond": [3,5],
@@ -8831,23 +8861,17 @@ var ENTRY_LEVELS = {
     "Singapore sports star Max Maeder is a world champion in which sport?|Kite foiling (sailing)": [3,5],
     "Singapore Paralympic champion Yip Pin Xiu has won many gold medals in which sport?|Swimming": [2,4],
     "In 2026, which Singapore MRT line was completed to form a full loop, like a circle?|Circle Line": [2,4],
-    "In 2025, Sentosa's sea-life attraction reopened three times bigger with a new name. What is it now called?|Singapore Oceanarium": [2,4],
-    "In 2025, which endangered baby sea animals hatched at the Singapore Oceanarium?|Hawksbill turtles": [1,3],
     "Which large black-and-white bear can you visit at River Wonders in Singapore?|Giant panda": [1,3],
-    "In 2025, Mandai Wildlife Reserve opened a new nature park. What is it called?|Rainforest Wild": [1,3],
     "In 2026, Skypark Sentosa opened Southeast Asia's tallest dry slides. About how tall are they?|44 metres": [1,3],
     "In 2026, football fans in Singapore gathered to watch which big worldwide tournament?|The FIFA World Cup": [2,4],
     "In 2026, Singapore hosted Asia's first real-life experience based on which popular video game?|Minecraft": [1,4],
-    "What is the name of Singapore's MRT line that runs along the east coast and through the city, which added new stations in 2026?|Thomson-East Coast Line": [3,5],
     "In 2026, the National Day Parade returned to a famous stadium after about ten years. Where was it held?|National Stadium": [3,5],
     "Which special light display made its first-ever indoor appearance at the National Day Parade 2026?|A drone light show": [1,3],
     "In 2026, the Asian Games were held in Aichi and Nagoya. Which country hosted them?|Japan": [4,6],
     "How many gold medals did Team Singapore win at the 2026 Asian Games?|2": [4,6],
     "Which Singapore sprinter won the women's 200 metres gold at the 2026 Asian Games?|Shanti Pereira": [4,6],
-    "Which city hosts the 2026 Summer Youth Olympic Games, which start on 31 October?|Dakar": [5,6],
     "Singapore hosted the very first Summer Youth Olympic Games. In which year?|2010": [5,6],
     "From 1 October 2026, the Ministry of Trade and Industry has a new name. What is it now called?|Ministry of Energy, Trade and Industry": [5,6],
-    "When are the 2026 PSLE results planned to be released?|Late November 2026": [5,6]
   },
   BT_RIDDLES: {
     "I have cities, but no houses. Mountains, but no trees. Water, but no fish. What am I?|A map": [4,6],
